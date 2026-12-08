@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends
 from app.database.connection import get_db
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+from app.api.routes.auth import router as auth_router
 
 
 app = FastAPI(
@@ -9,6 +10,9 @@ app = FastAPI(
     description="AI Document Intelligence Platform",
     version="1.0.0"
 )
+
+
+app.include_router(auth_router)
 
 
 @app.get("/")
