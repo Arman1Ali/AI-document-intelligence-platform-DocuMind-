@@ -5,7 +5,7 @@ from datetime import datetime
 
 class UserCreate(BaseModel):
     email: EmailStr
-    password: str = Field( min_length=5, max_length=64)
+    password: str = Field( min_length=5, max_length=64, )
 
 class UserResponse(BaseModel):
     model_config = ConfigDict( from_attributes=True )
